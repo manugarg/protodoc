@@ -109,6 +109,8 @@ total: &lt;int32>
 
 <div class="comment"># Opsgenie configuration.</div>opsgenie: &lt;<a href="../alerting#cloudprober_alerting_Opsgenie">cloudprober.alerting.Opsgenie</a>>
 
+<div class="comment"># Microsoft Teams configuration.</div>teams: &lt;<a href="../alerting#cloudprober_alerting_Teams">cloudprober.alerting.Teams</a>>
+
 <div class="comment"># Notify using an HTTP request. HTTP request fields are expanded using the
 # same template expansion rules as &#34;command&#34; above:
 # For example, to send a notification using rest API:
@@ -182,5 +184,16 @@ type: (UNKNOWN_RESPONDER|USER|TEAM|ESCALATION|SCHEDULE): &lt;enum>
 # takes precedence over webhook_url_env_var.</div>webhook_url: &lt;string>
 
 <div class="comment"># The environment variable that is used to contain the slack webhook URL.</div>webhook_url_env_var: &lt;string>
+
+</pre><h3 id="cloudprober_alerting_Teams">cloudprober.alerting.Teams <a class="anchor" href="#cloudprober_alerting_Teams">#</a></h3>
+<pre class="protodoc">
+
+<div class="comment"># Webhook URL
+# The Teams notifications use an Incoming Webhook URL to send
+# notifications to a Teams channel.
+# Note: set either webhook_url or webhook_url_env_var. webhook_url
+# takes precedence over webhook_url_env_var.</div>webhook_url: &lt;string>
+
+<div class="comment"># The environment variable that is used to contain the Teams webhook URL.</div>webhook_url_env_var: &lt;string>
 
 </pre>

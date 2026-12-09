@@ -12,16 +12,22 @@
 </style><h3 id="cloudprober_metrics_Dist">cloudprober.metrics.Dist <a class="anchor" href="#cloudprober_metrics_Dist">#</a></h3>
 <pre class="protodoc">
 
-[explicit_buckets &lt;string&gt; | exponential_buckets &lt;<a href="../metrics#cloudprober_metrics_ExponentialBuckets">cloudprober.metrics.ExponentialBuckets</a>&gt;]: &lt;oneof>
+[explicit_buckets &lt;string&gt; | exponential_buckets &lt;<a href="../metrics#cloudprober_metrics_ExponentialBuckets">cloudprober.metrics.ExponentialBuckets</a>&gt; | 
+&nbsp;native_buckets &lt;<a href="../metrics#cloudprober_metrics_NativeBuckets">cloudprober.metrics.NativeBuckets</a>&gt;]: &lt;oneof>
 
 </pre><h3 id="cloudprober_metrics_ExponentialBuckets">cloudprober.metrics.ExponentialBuckets <a class="anchor" href="#cloudprober_metrics_ExponentialBuckets">#</a></h3>
 <pre class="protodoc">
 
-scale_factor: &lt;float>
+scale_factor: &lt;float> | default: 1
 
-base: &lt;float>
+base: &lt;float> | default: 2
 
-num_buckets: &lt;uint32>
+num_buckets: &lt;uint32> | default: 20
+
+</pre><h3 id="cloudprober_metrics_NativeBuckets">cloudprober.metrics.NativeBuckets <a class="anchor" href="#cloudprober_metrics_NativeBuckets">#</a></h3>
+<pre class="protodoc">
+
+<div class="comment"># Bucket resolution. Valid values: -4 to 8.</div>schema: &lt;int32> | default: 3
 
 </pre><h3 id="cloudprober_metrics_payload_HeaderMetric">cloudprober.metrics.payload.HeaderMetric <a class="anchor" href="#cloudprober_metrics_payload_HeaderMetric">#</a></h3>
 <pre class="protodoc">
@@ -69,6 +75,10 @@ metrics_kind: (UNDEFINED|GAUGE|CUMULATIVE): &lt;enum>
 #   }
 # }
 # Note: This option doesn&#39;t work on header_metric and json_metric.</div>dist_metric: &lt;<a href="../metrics#cloudprober_metrics_payload_OutputMetricsOptions_DistMetricEntry">cloudprober.metrics.payload.OutputMetricsOptions.DistMetricEntry</a>>
+
+<div class="comment"># If provided we process only lines that match this regex.</div>line_accept_regex: &lt;string>
+
+<div class="comment"># If provided we skip lines that match this regex.</div>line_reject_regex: &lt;string>
 
 <div class="comment"># Header to metric mapping. If this mapping is defined and probe&#39;s response
 # is an HTTP response, we will extract the header value and create a metric

@@ -15,7 +15,22 @@
 name: &lt;string>
 
 [http_validator &lt;<a href="../validators#cloudprober_validators_http_Validator">cloudprober.validators.http.Validator</a>&gt; | integrity_validator &lt;<a href="../validators#cloudprober_validators_integrity_Validator">cloudprober.validators.integrity.Validator</a>&gt; | 
-&nbsp;json_validator &lt;<a href="../validators#cloudprober_validators_json_Validator">cloudprober.validators.json.Validator</a>&gt; | regex &lt;string&gt;]: &lt;oneof>
+&nbsp;json_validator &lt;<a href="../validators#cloudprober_validators_json_Validator">cloudprober.validators.json.Validator</a>&gt; | regex &lt;string&gt; | 
+&nbsp;dns_validator &lt;<a href="../validators#cloudprober_validators_dns_Validator">cloudprober.validators.dns.Validator</a>&gt;]: &lt;oneof>
+
+</pre><h3 id="cloudprober_validators_dns_Validator">cloudprober.validators.dns.Validator <a class="anchor" href="#cloudprober_validators_dns_Validator">#</a></h3>
+<pre class="protodoc">
+
+<div class="comment"># Response&#39;s AA (Authoritative Answer) flag should match this value:
+#   authoritative: true   =&gt;  AA flag should be set, i.e. the responding
+#                             server is authoritative for the queried domain.
+#                             This is useful while probing authoritative DNS
+#                             servers, typically along with dns_probe&#39;s
+#                             recursion_desired set to false.
+#   authoritative: false  =&gt;  AA flag should not be set, e.g. while verifying
+#                             that a response came from a resolver&#39;s cache or
+#                             that a server returns a referral.
+# If unset, AA flag is not checked at all.</div>authoritative: &lt;bool>
 
 </pre><h3 id="cloudprober_validators_http_Validator">cloudprober.validators.http.Validator <a class="anchor" href="#cloudprober_validators_http_Validator">#</a></h3>
 <pre class="protodoc">

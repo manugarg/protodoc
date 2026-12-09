@@ -1,0 +1,58 @@
+
+<style>
+.comment {
+    color: #888;
+}
+.protodoc {
+    border: 1px solid #ddd;
+    border-left: 3px solid #e6522c;
+    border-radius: 0;
+    padding-left: 10px;
+}
+</style><h3 id="cloudprober_otel_GRPCExporter">cloudprober.otel.GRPCExporter <a class="anchor" href="#cloudprober_otel_GRPCExporter">#</a></h3>
+<pre class="protodoc">
+
+<div class="comment"># If no endpoint is provided, OpenTelemetry SDK will use the signal-specific
+# environment variable (OTEL_EXPORTER_OTLP_METRICS_ENDPOINT or
+# OTEL_EXPORTER_OTLP_TRACES_ENDPOINT) or OTEL_EXPORTER_OTLP_ENDPOINT, in
+# that preference order.</div>endpoint: &lt;string>
+
+tls_config: &lt;<a href="../tlsconfig#cloudprober_tlsconfig_TLSConfig">cloudprober.tlsconfig.TLSConfig</a>>
+
+<div class="comment"># gRPC request headers. These can also be set using environment variables.
+# Named http_header for backward compatibility.</div>http_header: &lt;<a href="../otel#cloudprober_otel_GRPCExporter_HttpHeaderEntry">cloudprober.otel.GRPCExporter.HttpHeaderEntry</a>>
+
+<div class="comment"># Compression algorithm to use for gRPC requests.</div>compression: (NONE|GZIP): &lt;enum>
+
+<div class="comment"># Whether to use insecure gRPC connection. Mutually exclusive with
+# tls_config.</div>insecure: &lt;bool>
+
+</pre><h3 id="cloudprober_otel_GRPCExporter_HttpHeaderEntry">cloudprober.otel.GRPCExporter.HttpHeaderEntry <a class="anchor" href="#cloudprober_otel_GRPCExporter_HttpHeaderEntry">#</a></h3>
+<pre class="protodoc">
+
+key: &lt;string>
+
+value: &lt;string>
+
+</pre><h3 id="cloudprober_otel_HTTPExporter">cloudprober.otel.HTTPExporter <a class="anchor" href="#cloudprober_otel_HTTPExporter">#</a></h3>
+<pre class="protodoc">
+
+<div class="comment"># If no URL is provided, OpenTelemetry SDK will use the signal-specific
+# environment variable (OTEL_EXPORTER_OTLP_METRICS_ENDPOINT or
+# OTEL_EXPORTER_OTLP_TRACES_ENDPOINT) or OTEL_EXPORTER_OTLP_ENDPOINT, in
+# that preference order.</div>endpoint_url: &lt;string>
+
+tls_config: &lt;<a href="../tlsconfig#cloudprober_tlsconfig_TLSConfig">cloudprober.tlsconfig.TLSConfig</a>>
+
+<div class="comment"># HTTP request headers. These can also be set using environment variables.</div>http_header: &lt;<a href="../otel#cloudprober_otel_HTTPExporter_HttpHeaderEntry">cloudprober.otel.HTTPExporter.HttpHeaderEntry</a>>
+
+<div class="comment"># Compression algorithm to use for HTTP requests.</div>compression: (NONE|GZIP): &lt;enum>
+
+</pre><h3 id="cloudprober_otel_HTTPExporter_HttpHeaderEntry">cloudprober.otel.HTTPExporter.HttpHeaderEntry <a class="anchor" href="#cloudprober_otel_HTTPExporter_HttpHeaderEntry">#</a></h3>
+<pre class="protodoc">
+
+key: &lt;string>
+
+value: &lt;string>
+
+</pre>

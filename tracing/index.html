@@ -1,0 +1,41 @@
+
+<style>
+.comment {
+    color: #888;
+}
+.protodoc {
+    border: 1px solid #ddd;
+    border-left: 3px solid #e6522c;
+    border-radius: 0;
+    padding-left: 10px;
+}
+</style><h3 id="cloudprober_tracing_TracingConfig">cloudprober.tracing.TracingConfig <a class="anchor" href="#cloudprober_tracing_TracingConfig">#</a></h3>
+<pre class="protodoc">
+
+[otlp_http_exporter &lt;<a href="../otel#cloudprober_otel_HTTPExporter">cloudprober.otel.HTTPExporter</a>&gt; | otlp_grpc_exporter &lt;<a href="../otel#cloudprober_otel_GRPCExporter">cloudprober.otel.GRPCExporter</a>&gt;]: &lt;oneof>
+
+resource_attribute: &lt;<a href="../tracing#cloudprober_tracing_TracingConfig_Attribute">cloudprober.tracing.TracingConfig.Attribute</a>>
+
+<div class="comment"># Fraction of probe requests to trace, in the range [0.0, 1.0]. Cloudprober
+# is the root of the trace, so this is the probability that a given request
+# starts a sampled trace. Defaults to 1.0: once a tracing config is
+# present, every probe request is traced unless you lower the sampling
+# rate.</div>sampling_fraction: &lt;double> | default: 1
+
+<div class="comment"># Context propagators used to inject trace context into outgoing requests.
+# Values are names of OpenTelemetry propagators, e.g. &#34;tracecontext&#34;,
+# &#34;baggage&#34;, &#34;b3&#34;, &#34;b3multi&#34;, &#34;jaeger&#34;, &#34;xray&#34;, &#34;ottrace&#34;, or &#34;none&#34;. If
+# unset, the OTEL_PROPAGATORS environment variable is used, falling back to
+# [&#34;tracecontext&#34;, &#34;baggage&#34;].</div>propagator: &lt;string>
+
+<div class="comment"># Service name reported on the trace resource (service.name attribute).
+# Defaults to &#34;cloudprober&#34;.</div>service_name: &lt;string> | default: cloudprober
+
+</pre><h3 id="cloudprober_tracing_TracingConfig_Attribute">cloudprober.tracing.TracingConfig.Attribute <a class="anchor" href="#cloudprober_tracing_TracingConfig_Attribute">#</a></h3>
+<pre class="protodoc">
+
+key: &lt;string>
+
+value: &lt;string>
+
+</pre>

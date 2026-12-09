@@ -190,6 +190,9 @@ name: &lt;string>
 </pre><h3 id="cloudprober_rds_kubernetes_Endpoints">cloudprober.rds.kubernetes.Endpoints <a class="anchor" href="#cloudprober_rds_kubernetes_Endpoints">#</a></h3>
 <pre class="protodoc">
 
+</pre><h3 id="cloudprober_rds_kubernetes_HTTPRoutes">cloudprober.rds.kubernetes.HTTPRoutes <a class="anchor" href="#cloudprober_rds_kubernetes_HTTPRoutes">#</a></h3>
+<pre class="protodoc">
+
 </pre><h3 id="cloudprober_rds_kubernetes_Ingresses">cloudprober.rds.kubernetes.Ingresses <a class="anchor" href="#cloudprober_rds_kubernetes_Ingresses">#</a></h3>
 <pre class="protodoc">
 
@@ -214,6 +217,11 @@ name: &lt;string>
 <div class="comment"># Ingresses discovery options. This field should be declared for the
 # ingresses discovery to be enabled.
 # Note: Ingress support is experimental and may change in future.</div>ingresses: &lt;<a href="../rds#cloudprober_rds_kubernetes_Ingresses">cloudprober.rds.kubernetes.Ingresses</a>>
+
+<div class="comment"># HTTPRoutes discovery options. This field should be declared for the
+# http_routes discovery to be enabled.
+# Note: HTTPRoute (Gateway API) support is experimental and may change in
+# future.</div>http_routes: &lt;<a href="../rds#cloudprober_rds_kubernetes_HTTPRoutes">cloudprober.rds.kubernetes.HTTPRoutes</a>>
 
 <div class="comment"># Label selectors to filter resources. This is useful for large clusters.
 # label_selector: [&#34;app=cloudprober&#34;, &#34;env!=dev&#34;]</div>label_selector: &lt;string>
